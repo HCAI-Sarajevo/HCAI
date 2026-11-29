@@ -1,0 +1,112 @@
+/* HCAI Sarajevo — targeted fixes (loaded last on every page).
+   1. Clickable ETF / UNSA logos and institution text links
+   2. Homepage hero: "Under construction" badge, WELCOME TO line, new title
+   3. Location / institution links in the hero strip
+*/
+
+/* ---------- 1. Clickable institution logos (header + footer) ---------- */
+.institution-link{
+  display:inline-flex;align-items:center;justify-content:center;
+  flex:none;line-height:0;border-radius:8px;cursor:pointer;
+  text-decoration:none;-webkit-tap-highlight-color:transparent;
+  transition:opacity .2s ease,transform .2s ease;
+}
+.institution-link:hover{opacity:.82;transform:translateY(-1px)}
+.institution-link:focus-visible,
+.inst-text-link:focus-visible,
+.hero-strip a:focus-visible{outline:2px solid var(--yellow,#ffcc00);outline-offset:3px}
+.institution-link img{cursor:pointer}
+@media(hover:none){.institution-link:hover{opacity:1;transform:none}}
+
+.header-institution-logos .institution-link{min-width:0}
+
+/* Footer text links */
+.paper-page .paper-footer p .inst-text-link{
+  display:inline!important;margin:0!important;padding:0!important;
+  font-size:inherit!important;line-height:inherit!important;font-weight:inherit;
+  color:var(--muted);cursor:pointer;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;
+  text-decoration-color:transparent;
+  transition:text-decoration-color .2s ease,color .2s ease;
+}
+.paper-page .paper-footer p .inst-text-link:hover,.paper-page .paper-footer p .inst-text-link:focus-visible{color:var(--blue);text-decoration-color:currentColor}
+@media(hover:none){.paper-page .paper-footer p .inst-text-link{text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}}
+
+/* ---------- 2. Homepage hero ---------- */
+.paper-page .paper-hero .paper-hero-copy>p.hero-status{
+  display:inline-flex;align-items:center;gap:10px;
+  width:fit-content;max-width:100%;
+  margin:0 0 22px;padding:8px 16px 8px 13px;
+  border:1px solid #d9a900;border-radius:999px;
+  background:rgba(255,204,0,.16);color:#6b5200;
+  font:600 12px/1.2 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;
+}
+:root[data-theme="dark"] .paper-page .paper-hero .paper-hero-copy>p.hero-status{
+  border-color:rgba(255,204,0,.5);background:rgba(255,204,0,.1);color:#ffe27a;
+}
+.hero-status-dot{
+  position:relative;flex:none;width:8px;height:8px;border-radius:50%;
+  background:#e0b000;
+}
+:root[data-theme="dark"] .hero-status-dot{background:#ffcc00}
+.hero-status-dot::after{
+  content:"";position:absolute;inset:0;border-radius:50%;background:inherit;
+  animation:hcai-status-pulse 2.4s ease-out infinite;
+}
+@keyframes hcai-status-pulse{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(3);opacity:0}}
+@media(prefers-reduced-motion:reduce){.hero-status-dot::after{animation:none;opacity:0}}
+
+.paper-page .paper-hero .paper-hero-copy>p.hero-welcome{
+  margin:0 0 12px;font-size:12px!important;letter-spacing:.2em;
+}
+.paper-page .paper-hero .paper-hero-copy>h1{
+  font-size:clamp(40px,3.9vw,60px)!important;
+  line-height:1.05!important;
+  text-wrap:balance;
+  margin-bottom:24px;
+}
+.paper-page .paper-hero .paper-hero-copy>p:not(.paper-eyebrow):not(.hero-status){
+  max-width:60ch;
+}
+
+@media(max-width:1100px){
+  .paper-page .paper-hero .paper-hero-copy>h1{font-size:clamp(38px,5vw,50px)!important}
+}
+@media(max-width:850px){
+  .paper-page .paper-hero .paper-hero-copy>h1{font-size:clamp(38px,7vw,56px)!important}
+}
+@media(max-width:680px){
+  .paper-page .paper-hero .paper-hero-copy>p.hero-status{order:0;margin:0 0 -6px;font-size:10.5px;padding:7px 13px 7px 11px}
+  .paper-page .paper-hero .paper-hero-copy>p.hero-welcome{order:1;margin:0 0 -8px;font-size:10px!important;letter-spacing:.2em}
+  .paper-page .paper-hero .paper-hero-copy>h1{font-size:clamp(30px,8.4vw,42px)!important;line-height:1.07!important;margin:0}
+  .paper-page .paper-hero .paper-hero-copy>p:not(.paper-eyebrow):not(.hero-status){max-width:none}
+}
+
+/* ---------- 3. Hero strip links ---------- */
+.paper-page .hero-strip a{
+  color:var(--muted)!important;cursor:pointer;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;
+  text-decoration-color:transparent;
+  transition:text-decoration-color .2s ease,color .2s ease;
+}
+.paper-page .hero-strip a:first-child{color:var(--ink)!important;font-weight:600}
+.paper-page .hero-strip a:hover,.paper-page .hero-strip a:focus-visible{color:var(--blue)!important;text-decoration-color:currentColor}
+@media(hover:none){.paper-page .hero-strip a{text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}}
+@media(max-width:1024px){.paper-page .hero-strip{display:flex;flex-direction:row;flex-wrap:wrap;align-items:flex-start;font-size:11px;gap:8px 18px}}
+@media(max-width:680px){.paper-page .hero-strip a{min-width:0;max-width:100%}.paper-page .hero-strip a:first-child{flex:0 0 100%}}
+
+/* ---------- 4. Homepage hero: tighter space under the header ---------- */
+@media(min-width:851px){
+  .paper-page .paper-hero{padding-top:22px;padding-bottom:52px}
+}
+@media(min-width:681px) and (max-width:850px){
+  .paper-page .paper-hero{padding-top:26px;padding-bottom:40px}
+}
+@media(max-width:680px){
+  .paper-page .paper-hero{padding-top:16px;padding-bottom:30px}
+}
+
+/* ---------- 5. Homepage hero: photo + message card sit slightly lower (two-column layout only) ---------- */
+@media(min-width:851px){
+  .paper-page .paper-hero .research-scene{margin-top:28px}
+}

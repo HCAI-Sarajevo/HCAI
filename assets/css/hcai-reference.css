@@ -439,8 +439,8 @@ body.paper-page{font-family:Inter,system-ui,sans-serif;background:var(--paper);c
 .header-brand-group .hc-brand img{width:77px;height:auto;max-height:51px;object-fit:contain}
 .header-institution-logos{display:flex;align-items:center;gap:8px;padding-left:10px;border-left:1px solid var(--line)}
 .header-institution-logos img{object-fit:contain;display:block;max-height:32px;width:auto}
-.header-institution-logos img:first-child{max-width:110px}
-.header-institution-logos img:last-child{max-width:30px}
+.header-institution-logos a:first-child img{max-width:110px}
+.header-institution-logos a:last-child img{max-width:30px}
 .paper-header .brand-divider{display:none!important}
 .paper-header .lab-label{font-size:9px;letter-spacing:.1em;white-space:nowrap}
 .paper-nav{gap:16px}
@@ -477,9 +477,9 @@ body.paper-page{font-family:Inter,system-ui,sans-serif;background:var(--paper);c
 .person-profile-page .publication-list strong{font-size:14px;line-height:1.4;color:var(--ink);display:block}
 .person-profile-page .publication-list p{font-size:12px;margin:7px 0 0;color:var(--muted);line-height:1.55}
 .person-profile-page .profile-facts li{margin-bottom:8px}
-@media(max-width:1080px){.paper-header .lab-label{display:none!important}.paper-nav{gap:12px}.header-institution-logos img:first-child{max-width:83px}.header-institution-logos img:last-child{max-height:25px}}
-@media(max-width:850px){.header-institution-logos{gap:5px;padding-left:7px}.header-institution-logos img:first-child{max-width:68px}.header-institution-logos img:last-child{max-height:24px}}
-@media(max-width:680px){.header-brand-group .hc-brand img{width:65px}.header-institution-logos img:first-child{max-width:50px}.header-institution-logos img:last-child{max-height:21px}.paper-header .header-actions{margin-left:auto}.contact-elegant-v7{max-width:calc(100% - 36px)!important;padding:18px!important}.person-profile-page .content-section .container{width:calc(100% - 22px)!important}}
+@media(max-width:1080px){.paper-header .lab-label{display:none!important}.paper-nav{gap:12px}.header-institution-logos a:first-child img{max-width:83px}.header-institution-logos a:last-child img{max-height:25px}}
+@media(max-width:850px){.header-institution-logos{gap:5px;padding-left:7px}.header-institution-logos a:first-child img{max-width:68px}.header-institution-logos a:last-child img{max-height:24px}}
+@media(max-width:680px){.header-brand-group .hc-brand img{width:65px}.header-institution-logos a:first-child img{max-width:50px}.header-institution-logos a:last-child img{max-height:21px}.paper-header .header-actions{margin-left:auto}.contact-elegant-v7{max-width:calc(100% - 36px)!important;padding:18px!important}.person-profile-page .content-section .container{width:calc(100% - 22px)!important}}
 /* v7 contact: compact email-only card, no oversized solid blue button */
 .paper-page .contact-simple{padding-top:28px!important;padding-bottom:40px!important}
 .paper-page .contact-simple-inner{max-width:560px!important;padding:22px 26px!important;margin:0 auto!important;border-radius:16px!important;box-shadow:0 6px 22px rgba(20,40,70,.05)!important;background:var(--surface)!important;border:1px solid var(--line)!important}

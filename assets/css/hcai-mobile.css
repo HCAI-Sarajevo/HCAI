@@ -29,8 +29,8 @@
   .paper-page .paper-header .hc-brand{padding:0!important;flex-shrink:0}
   .paper-page .paper-header .hc-brand img{width:60px!important;height:38px!important}
   .paper-page .header-institution-logos{gap:8px;padding-left:9px;margin-left:8px}
-  .paper-page .header-institution-logos img:first-child{width:60px!important;max-width:60px!important;height:34px!important;max-height:34px!important}
-  .paper-page .header-institution-logos img:last-child{width:32px!important;max-width:32px!important;height:32px!important;max-height:32px!important}
+  .paper-page .header-institution-logos a:first-child img{width:60px!important;max-width:60px!important;height:34px!important;max-height:34px!important}
+  .paper-page .header-institution-logos a:last-child img{width:32px!important;max-width:32px!important;height:32px!important;max-height:32px!important}
   .paper-page .paper-header .header-actions{gap:5px}
   .paper-page .mobile-menu:not([hidden]){padding:12px 16px 16px}
   .paper-page :is(.theme-toggle,.mobile-menu-button){box-shadow:none}
@@ -205,8 +205,8 @@
   .paper-page{--page-gutter:14px}
   .paper-page .paper-header .hc-header-inner{padding-inline:12px;gap:5px}
   .paper-page .header-institution-logos{gap:5px;margin-left:5px;padding-left:6px}
-  .paper-page .header-institution-logos img:first-child{width:48px!important;max-width:48px!important}
-  .paper-page .header-institution-logos img:last-child{width:27px!important;max-width:27px!important;height:27px!important}
+  .paper-page .header-institution-logos a:first-child img{width:48px!important;max-width:48px!important}
+  .paper-page .header-institution-logos a:last-child img{width:27px!important;max-width:27px!important;height:27px!important}
   .paper-page .paper-header .hc-brand img{width:52px!important}
   .paper-page .person-portrait img{height:130px}
   .paper-page main .person-card h3{font-size:16px!important}

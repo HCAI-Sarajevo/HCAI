@@ -8,6 +8,32 @@
   }
 
 
+  // Theme follows the visitor's local time: light 06:00–18:00, dark 18:00–06:00.
+  // A manual choice with the toggle is respected until the next automatic switch.
+  const DAY_STARTS = 6;
+  const NIGHT_STARTS = 18;
+  const MANUAL_KEY = 'hcai-theme-manual';
+
+  const autoTheme = () => {
+    const hour = new Date().getHours();
+    return hour >= DAY_STARTS && hour < NIGHT_STARTS ? 'light' : 'dark';
+  };
+
+  const readManual = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(MANUAL_KEY) || 'null');
+      return saved && (saved.theme === 'light' || saved.theme === 'dark') ? saved : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const resolveTheme = () => {
+    const auto = autoTheme();
+    const manual = readManual();
+    return manual && manual.period === auto ? manual.theme : auto;
+  };
+
   function setTheme(theme) {
     root.dataset.theme = theme;
     const dark = theme === 'dark';
@@ -15,18 +41,24 @@
     toggle?.setAttribute('aria-pressed', String(dark));
   }
 
-  let saved = 'dark';
-  try {
-    saved = localStorage.getItem('hcai-reference-theme') || 'dark';
-  } catch {}
-  setTheme(saved === 'dark' ? 'dark' : 'light');
+  setTheme(resolveTheme());
 
   toggle?.addEventListener('click', () => {
     const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     setTheme(theme);
     try {
-      localStorage.setItem('hcai-reference-theme', theme);
+      localStorage.setItem(MANUAL_KEY, JSON.stringify({ theme, period: autoTheme() }));
     } catch {}
+  });
+
+  // Switch automatically while the page stays open (06:00 and 18:00).
+  const refreshTheme = () => {
+    const next = resolveTheme();
+    if (root.dataset.theme !== next) setTheme(next);
+  };
+  setInterval(refreshTheme, 60 * 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refreshTheme();
   });
 
   document.querySelectorAll('.paper-nav a, .mobile-menu a').forEach((a) => {
