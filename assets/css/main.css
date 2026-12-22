@@ -38,7 +38,7 @@
 
 /* Typography - Responsive */
 .home-title {
-    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-size: clamp(1.75rem, calc(var(--vw, 1vw) * 4), 2.5rem);
     line-height: 1.2;
 }
 
@@ -315,7 +315,7 @@ footer .container {
 
 .hero-title {
     color: white;
-    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-size: clamp(2rem, calc(var(--vw, 1vw) * 5), 3.5rem);
     line-height: 1.2;
 }
 

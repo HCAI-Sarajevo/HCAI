@@ -46,7 +46,7 @@
 .archive-pagination button:disabled{opacity:.35;cursor:default}
 #archive-page-label{font-size:11px;color:var(--muted);white-space:nowrap}
 .archive-page [data-entry][hidden]{display:none!important}
-.story-dialog{padding:0;width:min(890px,calc(100% - 40px));max-width:890px;max-height:86vh;border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--ink);box-shadow:0 20px 90px rgba(0,15,35,.3)}
+.story-dialog{padding:0;width:min(890px,calc(100% - 40px));max-width:890px;max-height:calc(var(--vh, 1vh) * 86);border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--ink);box-shadow:0 20px 90px rgba(0,15,35,.3)}
 .story-dialog::backdrop{background:rgba(5,20,35,.58);backdrop-filter:blur(3px)}
 .story-dialog-toolbar{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 26px;border-bottom:1px solid var(--line);background:var(--surface)}
 .story-dialog-toolbar>span{font-size:10px;letter-spacing:.12em;font-weight:700;color:var(--blue)}
@@ -59,7 +59,7 @@
 .dialog-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px 0 0}
 .dialog-gallery img{display:block;width:100%;height:240px;max-width:100%;object-fit:contain;background:var(--soft);border-radius:12px}
 .dialog-gallery img:only-child{grid-column:1/-1;height:360px}
-.poster-full-image{display:block;max-width:100%;width:auto;height:auto;max-height:65vh;margin:0 auto 20px;object-fit:contain}
+.poster-full-image{display:block;max-width:100%;width:auto;height:auto;max-height:calc(var(--vh, 1vh) * 65);margin:0 auto 20px;object-fit:contain}
 body.archive-dialog-open{overflow:hidden}
 @media(max-width:1050px){.archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.poster-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:680px){
@@ -74,7 +74,7 @@ body.archive-dialog-open{overflow:hidden}
  .poster-compact-card .archive-card-body{padding:14px}
  .paper-page .poster-compact-card h2{font-size:16px}
  .archive-pagination{align-items:flex-start;flex-direction:column;gap:15px}
- .story-dialog{width:calc(100% - 24px);max-height:89vh;border-radius:17px}
+ .story-dialog{width:calc(100% - 24px);max-height:calc(var(--vh, 1vh) * 89);border-radius:17px}
  .story-dialog-toolbar{padding:13px 18px}
  .dialog-copy{padding:22px 20px}
  .paper-page .dialog-copy h2{font-size:27px}

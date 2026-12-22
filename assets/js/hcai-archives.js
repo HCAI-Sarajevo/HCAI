@@ -19,7 +19,12 @@
     rows.slice((page-1)*size,page*size).forEach(e=>e.hidden=false);
     const noun=kind==='blog'?'stories':kind==='posters'?'posters':kind==='media'?'items':'updates';
     status.textContent=rows.length?`Showing ${(page-1)*size+1}–${Math.min(page*size,rows.length)} of ${rows.length} ${noun}`:`No ${noun} in this selection.`;
-    label.textContent=`Page ${page} of ${pages}`;previous.disabled=page===1;next.disabled=page===pages;
+    if (document.documentElement.lang === 'bs') {
+      status.textContent = rows.length
+        ? `Prikaz ${(page-1)*size+1}–${Math.min(page*size,rows.length)} od ${rows.length}`
+        : 'Nema rezultata za odabrani filter.';
+    }
+    label.textContent=document.documentElement.lang === 'bs' ? `Stranica ${page} od ${pages}` : `Page ${page} of ${pages}`;previous.disabled=page===1;next.disabled=page===pages;
   }
   filter?.addEventListener('change',()=>{page=1;history.replaceState(null,'',location.pathname+location.search);render();});
   function changePage(delta){page+=delta;render();root.querySelector('.archive-grid').scrollIntoView({behavior:'smooth',block:'start'});}

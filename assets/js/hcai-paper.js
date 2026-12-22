@@ -2,6 +2,8 @@
   'use strict';
 
   const root = document.documentElement;
+  const bs = root.lang === 'bs';
+  const showDetails = bs ? 'Prikaži detalje' : 'Show details';
   const toggle = document.querySelector('.theme-toggle');
   if (toggle) {
     toggle.innerHTML = '<svg class="theme-contrast-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17Z" fill="currentColor" stroke="none"/></svg>';
@@ -37,7 +39,8 @@
   function setTheme(theme) {
     root.dataset.theme = theme;
     const dark = theme === 'dark';
-    toggle?.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    toggle?.setAttribute('aria-label', dark ? (bs ? 'Prebaci na svijetlu temu' : 'Switch to light theme')
+      : (bs ? 'Prebaci na tamnu temu' : 'Switch to dark theme'));
     toggle?.setAttribute('aria-pressed', String(dark));
   }
 
@@ -98,14 +101,14 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'mobile-copy-toggle';
-    button.textContent = 'Show details';
+    button.textContent = showDetails;
     button.setAttribute('aria-controls', copy.id);
     button.setAttribute('aria-expanded', 'false');
     button.addEventListener('click', () => {
       const expanded = button.getAttribute('aria-expanded') !== 'true';
       button.setAttribute('aria-expanded', String(expanded));
       copy.dataset.expanded = String(expanded);
-      button.textContent = expanded ? 'Show less' : 'Show details';
+      button.textContent = expanded ? (bs ? 'Prikaži manje' : 'Show less') : showDetails;
     });
     copy.after(button);
   });

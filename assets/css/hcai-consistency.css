@@ -4,7 +4,7 @@ body.paper-page{font-family:Inter,system-ui,sans-serif!important;color:var(--ink
 .paper-page :is(h1,h2,h3,h4,h5,h6){font-family:Barlow,'Arial Narrow',sans-serif!important;font-weight:700;color:var(--ink)!important;letter-spacing:-.025em;line-height:1.15}
 .paper-page main :is(p,li,small,label,figcaption){color:var(--muted)}
 .paper-page main :is(h1,.unified-page-title){font-size:42px!important;line-height:1.1!important;margin-bottom:16px}
-.paper-page .paper-hero h1{font-size:clamp(44px,5.2vw,72px)!important;color:var(--blue)!important}
+.paper-page .paper-hero h1{font-size:clamp(44px,calc(var(--vw, 1vw) * 5.2),72px)!important;color:var(--blue)!important}
 .paper-page :is(.paper-eyebrow,.eyebrow,.archive-meta,.academic-meta){color:var(--blue)!important}
 .paper-page main :is(a:not(.paper-button):not(.btn):not(.archive-action):not(.profile-social-icon):not(.overview-card):not(.focus-card)){color:var(--blue)}
 .paper-page main :is(.text-muted,.text-secondary){color:var(--muted)!important}
@@ -73,7 +73,7 @@ body.paper-page{font-family:Inter,system-ui,sans-serif!important;color:var(--ink
 .paper-page main :is(p,li){font-size:15px;line-height:1.8}
 .paper-page main :is(.paper-eyebrow,.eyebrow,.archive-meta,.academic-meta){font-size:11px!important;line-height:1.6;letter-spacing:.08em}
 .paper-page main :is(.archive-card h2,.overview-card h2,.card h4,.resource-card h3,.person-card h3){font-size:20px!important;line-height:1.4!important}
-.paper-page .paper-hero h1{font-size:clamp(37px,4.2vw,56px)!important;line-height:1.08!important}
+.paper-page .paper-hero h1{font-size:clamp(37px,calc(var(--vw, 1vw) * 4.2),56px)!important;line-height:1.08!important}
 .paper-page .paper-hero-copy>p:not(.paper-eyebrow),.paper-page .team-intro,.paper-page .paper-lead{font-size:16px;line-height:1.8}
 .paper-page .profile-biography>p{font-size:16px;line-height:1.9}
 .paper-page .profile-publications-block>h3{font-size:22px!important}
@@ -184,7 +184,7 @@ body.paper-page{font-family:Inter,system-ui,sans-serif!important;color:var(--ink
 .paper-page .centered-about .section-heading{justify-content:center}
 
 /* v17: narrowly scoped home title, Team-style Research, and a simple status select. */
-.paper-page .paper-hero .paper-hero-copy>h1{font-size:clamp(44px,5.2vw,72px)!important;text-align:center;margin-inline:auto}
+.paper-page .paper-hero .paper-hero-copy>h1{font-size:clamp(44px,calc(var(--vw, 1vw) * 5.2),72px)!important;text-align:center;margin-inline:auto}
 .paper-page .theme-toggle .theme-contrast-icon{display:block;width:20px;height:20px}
 .paper-page .research-page .research-title-band{padding:26px 30px 24px;margin:0;background:var(--soft)!important;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
 .paper-page .research-page .research-title-band>p.academic-intro{max-width:880px;margin:0 auto;font-size:15px;line-height:1.8;letter-spacing:normal;color:var(--muted)}

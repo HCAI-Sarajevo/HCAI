@@ -60,7 +60,7 @@
   margin:0 0 12px;font-size:12px!important;letter-spacing:.2em;
 }
 .paper-page .paper-hero .paper-hero-copy>h1{
-  font-size:clamp(40px,3.9vw,60px)!important;
+  font-size:clamp(40px,calc(var(--vw, 1vw) * 3.9),60px)!important;
   line-height:1.05!important;
   text-wrap:balance;
   margin-bottom:24px;
@@ -70,15 +70,15 @@
 }
 
 @media(max-width:1100px){
-  .paper-page .paper-hero .paper-hero-copy>h1{font-size:clamp(38px,5vw,50px)!important}
+  .paper-page .paper-hero .paper-hero-copy>h1{font-size:clamp(38px,calc(var(--vw, 1vw) * 5),50px)!important}
 }
 @media(max-width:850px){
-  .paper-page .paper-hero .paper-hero-copy>h1{font-size:clamp(38px,7vw,56px)!important}
+  .paper-page .paper-hero .paper-hero-copy>h1{font-size:clamp(38px,calc(var(--vw, 1vw) * 7),56px)!important}
 }
 @media(max-width:680px){
   .paper-page .paper-hero .paper-hero-copy>p.hero-status{order:0;margin:0 0 -6px;font-size:10.5px;padding:7px 13px 7px 11px}
   .paper-page .paper-hero .paper-hero-copy>p.hero-welcome{order:1;margin:0 0 -8px;font-size:10px!important;letter-spacing:.2em}
-  .paper-page .paper-hero .paper-hero-copy>h1{font-size:clamp(30px,8.4vw,42px)!important;line-height:1.07!important;margin:0}
+  .paper-page .paper-hero .paper-hero-copy>h1{font-size:clamp(30px,calc(var(--vw, 1vw) * 8.4),42px)!important;line-height:1.07!important;margin:0}
   .paper-page .paper-hero .paper-hero-copy>p:not(.paper-eyebrow):not(.hero-status){max-width:none}
 }
 
