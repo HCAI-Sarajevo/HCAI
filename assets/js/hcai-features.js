@@ -104,3 +104,26 @@
     status.textContent = ok ? (bs ? 'Kopirano' : 'Copied') : (bs ? 'Kopirajte označeni tekst.' : 'Copy the selected text.');
   };
 })();
+
+;(()=>{
+ const list=document.querySelector('main.datasets-page .dataset-list');
+ if(!list)return;
+ const bs=document.documentElement.lang==='bs', q=document.createElement('input'), status=document.createElement('div');
+ q.type='search';
+ q.placeholder=bs?'Pretraži skupove podataka':'Search datasets';
+ q.setAttribute('aria-label',q.placeholder);
+ q.style.cssText='width:100%;box-sizing:border-box;padding:12px 16px;border:1px solid currentColor;border-radius:12px;background:transparent;color:inherit;font:inherit;margin-bottom:16px';
+ status.setAttribute('role','status');
+ list.before(q,status);
+ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'dj').replace(/\s+/g,' ').trim();
+ q.oninput=()=>{
+ const words=norm(q.value).split(' ');
+ let count=0;
+ for(const row of list.querySelectorAll('.dataset-row')){
+ const data=norm(row.textContent);
+ if(words.every(w=>data.includes(w))){row.style.removeProperty('display');count++}
+ else row.style.setProperty('display','none','important');
+ }
+ status.textContent=count?'':bs?'Nema rezultata.':'No results found.';
+ };
+})();

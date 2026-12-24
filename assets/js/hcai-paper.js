@@ -14,7 +14,7 @@
   // A manual choice with the toggle is respected until the next automatic switch.
   const DAY_STARTS = 6;
   const NIGHT_STARTS = 18;
-  const MANUAL_KEY = 'hcai-theme-manual';
+  const MANUAL_KEY = 'hcai-local-v3';
 
   const autoTheme = () => {
     const hour = new Date().getHours();
@@ -23,7 +23,7 @@
 
   const readManual = () => {
     try {
-      const saved = JSON.parse(localStorage.getItem(MANUAL_KEY) || 'null');
+      const saved = JSON.parse(sessionStorage.getItem(MANUAL_KEY) || 'null');
       return saved && (saved.theme === 'light' || saved.theme === 'dark') ? saved : null;
     } catch {
       return null;
@@ -33,7 +33,7 @@
   const resolveTheme = () => {
     const auto = autoTheme();
     const manual = readManual();
-    return manual && manual.period === auto ? manual.theme : auto;
+    return manual && manual.until>Date.now() && manual.period === auto ? manual.theme : auto;
   };
 
   function setTheme(theme) {
@@ -50,7 +50,7 @@
     const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     setTheme(theme);
     try {
-      localStorage.setItem(MANUAL_KEY, JSON.stringify({ theme, period: autoTheme() }));
+      sessionStorage.setItem(MANUAL_KEY, JSON.stringify({ theme, period: autoTheme(), until: new Date().setHours(new Date().getHours()<6?6:new Date().getHours()<18?18:30,0,0,0) }));
     } catch {}
   });
 
@@ -59,7 +59,7 @@
     const next = resolveTheme();
     if (root.dataset.theme !== next) setTheme(next);
   };
-  setInterval(refreshTheme, 60 * 1000);
+  setInterval(refreshTheme, 1000); window.addEventListener('pageshow',refreshTheme);
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) refreshTheme();
   });
