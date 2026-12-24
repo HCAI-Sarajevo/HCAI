@@ -13,7 +13,7 @@
   const researchRoutes = new Set(panels.map(panel => panel.dataset.researchPanel));
   let activePanel;
 
-  const desktopHover = matchMedia('(min-width: 1101px) and (any-hover: hover) and (any-pointer: fine)');
+  const desktopHover = matchMedia('(any-hover: hover) and (any-pointer: fine)');
   for (const group of header.querySelectorAll('.paper-nav .nav-group')) {
     const trigger = group.querySelector('summary');
     group.addEventListener('pointerenter', event => {
@@ -70,6 +70,22 @@
     }
     if (!selection) return;
     const anchor = selection.anchor && document.getElementById(selection.anchor);
+    document.querySelectorAll('.hf-pub-list .selected-work').forEach(row => row.classList.remove('selected-work'));
+    if (anchor && activePanel.contains(anchor) && anchor.matches('.hf-pub-list li')) {
+      document.querySelector('dialog.hf-dialog[open]')?.close();
+      const pubs = anchor.closest('[data-hf-pubs]');
+      const query = pubs.querySelector('#hf-pub-q');
+      const year = pubs.querySelector('#hf-pub-year');
+      if (anchor.hidden || anchor.closest('.hf-year').hidden) {
+        query.value = '';
+        year.value = 'all';
+        query.dispatchEvent(new Event('input'));
+      }
+      anchor.classList.add('selected-work');
+      anchor.focus({preventScroll:true});
+      anchor.scrollIntoView({block:'center', behavior:'instant'});
+      return;
+    }
     const target = anchor && activePanel.contains(anchor) ? anchor : activePanel.querySelector('h1');
     if (target && (focusContent || location.hash)) {
       target.scrollIntoView({ block: 'start' });
