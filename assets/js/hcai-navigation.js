@@ -16,6 +16,14 @@
   const desktopHover = matchMedia('(any-hover: hover) and (any-pointer: fine)');
   for (const group of header.querySelectorAll('.paper-nav .nav-group')) {
     const trigger = group.querySelector('summary');
+    const landing = group.querySelector('a[href$="news.html#news"],a[href$="research.html"]');
+    if (landing) trigger.addEventListener('click',event=>{
+      if (desktopHover.matches && event.pointerType==='mouse') {
+        event.preventDefault();
+        group.open=false;
+        location.href=landing.href.split('#')[0];
+      }
+    });
     group.addEventListener('pointerenter', event => {
       if (desktopHover.matches && event.pointerType === 'mouse') group.open = true;
     });
@@ -77,6 +85,7 @@
       const query = pubs.querySelector('#hf-pub-q');
       const year = pubs.querySelector('#hf-pub-year');
       if (anchor.hidden || anchor.closest('.hf-year').hidden) {
+        pubs.querySelector('#pub-clear')?.click();
         query.value = '';
         year.value = 'all';
         query.dispatchEvent(new Event('input'));

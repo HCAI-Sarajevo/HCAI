@@ -7,24 +7,87 @@
   /* ---------- Publications: year select + search ---------- */
   const pubs = $('[data-hf-pubs]');
   if (pubs) {
-    const groups = $$('.hf-year', pubs), q = $('#hf-pub-q', pubs), yr = $('#hf-pub-year', pubs),
-      count = $('.hf-count', pubs), empty = $('.hf-empty', pubs);
-    const apply = () => {
-      const term = q.value.trim().toLowerCase(), year = yr.value;
-      let total = 0;
-      groups.forEach(g => {
-        let n = 0;
-        $$('li', g).forEach(li => { const ok = !term || li.dataset.text.includes(term); li.hidden = !ok; if (ok) n++; });
-        const show = n > 0 && (year === 'all' || g.dataset.year === year);
-        g.hidden = !show; if (show) total += n;
-        $('small', g).textContent = n + ' ' + (bs ? 'radova' : 'works');
-      });
-      count.textContent = total + ' ' + (bs ? 'prikazano' : 'shown');
-      empty.hidden = total > 0;
+    const [q,year,type,author,sort] = ['q','year','type','author','sort'].map(k=>$('#hf-pub-'+k,pubs));
+    const host=$('.hf-year-groups',pubs);
+    const rows=$$('.hf-pub-list li',host);
+    const lang=bs?'bs':'en';
+    const cmp=new Intl.Collator(lang,{sensitivity:'base',numeric:true}).compare;
+    const fold=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('đ','d');
+    const names=row=>row.dataset.names.split('|').filter(Boolean);
+    const authors=[...new Set([...rows.flatMap(names),'Lejan Kozlić'])].sort(cmp);
+    authors.forEach(name=>author.add(new Option(name,name)));
+    const kind=row=>$('.pub-kind',row).textContent;
+    const text=new Map(rows.map(r=>[r,fold([r.dataset.text,r.dataset.names,r.dataset.title,kind(r),r.dataset.year].join(' '))]));
+    const panel=$('.catalog-tools',pubs), actions=$('.catalog-actions',pubs);
+    const bar=document.createElement('div'), active=document.createElement('div');
+    bar.className='catalog-bar';active.className='catalog-active';
+    const toggle=document.createElement('button');
+    toggle.type='button';toggle.className='catalog-toggle';
+    panel.id='publication-options';toggle.setAttribute('aria-controls',panel.id);
+    panel.before(bar);bar.append(q.closest('label'),toggle,actions.querySelector('a[download]'));
+    panel.after(active);
+    const controls=[author,year,type,sort];
+    const selected=()=>controls.filter(c=>c.selectedIndex>0);
+    function refresh(){
+      const list=selected();
+      toggle.textContent=(bs?'Filteri':'Filters')+(list.length?' · '+list.length:'');
+      toggle.setAttribute('aria-expanded',String(!panel.hidden));
+      active.replaceChildren();
+      const chips=q.value.trim()?[q,...list]:list;
+      for(const c of chips){
+        const b=document.createElement('button');b.type='button';
+        const label=c===q?q.value:c.selectedOptions[0].textContent;
+        b.textContent=label+' ×';b.setAttribute('aria-label',(bs?'Ukloni ':'Remove ')+label);
+        b.onclick=()=>{if(c===q)c.value='';else c.selectedIndex=0;render();toggle.focus()};
+        active.append(b);
+      }
+      $('#pub-clear',pubs).hidden=!chips.length;
+    }
+    panel.hidden=true;
+    toggle.onclick=()=>{panel.hidden=!panel.hidden;refresh()};
+    panel.onkeydown=e=>{if(e.key==='Escape'){panel.hidden=true;refresh();toggle.focus()}};
+
+    function render(){
+      refresh();
+      const tokens=fold(q.value).trim().split(/\s+/);
+      const mode=sort.value;
+      const group=r=>mode==='kind'?kind(r):mode==='name'?(names(r)[0]||'—'):mode==='title'?(bs?'Naslov':'Title'):r.dataset.year;
+      const ordered=[...rows].sort((a,b)=>(mode==='new'?-1:1)*cmp(group(a),group(b))||cmp(a.dataset.title,b.dataset.title));
+      const groups=new Map();
+      let total=0;
+      for(const row of ordered){
+        const d=row.dataset;
+        const show=(year.value==='all'||year.value===d.year)&&(author.value==='all'||names(row).includes(author.value))&&(type.value==='all'||type.value===d.kind)&&tokens.every(t=>text.get(row).includes(t));
+        row.hidden=!show;
+        const label=group(row);
+        if(!groups.has(label)){
+          const section=document.createElement('section');
+          section.className='hf-year';
+          section.innerHTML='<h2><span></span><small></small></h2><ol class="hf-pub-list"></ol>';
+          $('h2 span',section).textContent=label;
+          groups.set(label,{section,list:$('ol',section),n:0});
+        }
+        const g=groups.get(label);
+        g.list.append(row);
+        if(show){g.n++;total++}
+      }
+      host.replaceChildren();
+      for(const {section,n} of groups.values()){
+        section.hidden=!n;
+        $('small',section).textContent=n;
+        host.append(section);
+      }
+      $('.hf-count',pubs).textContent=(bs?'Prikazano publikacija':'Publications')+' · '+total+' / '+rows.length;
+      $('.hf-empty',pubs).hidden=!!total;
+    }
+    $('#pub-clear',pubs).onclick=()=>{
+      q.value='';year.value=type.value=author.value='all';sort.value='new';render();
     };
-    q.addEventListener('input', apply); yr.addEventListener('change', apply);
-    apply();
+    q.oninput=render;
+    for(const control of [year,type,author,sort])control.onchange=render;
+    render();
   }
+
 
   /* ---------- Code: year select ---------- */
   const code = $('[data-hf-code]');

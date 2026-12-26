@@ -4,13 +4,14 @@
   if(!root)return;
   const kind=root.dataset.archive, entries=[...root.querySelectorAll('[data-entry]')];
   const filter=root.querySelector('#archive-filter');
-  const size=Number(root.dataset.pageSize)||6;
+  const continuous=kind==='news'||kind==='blog';
+  const size=continuous ? Math.max(1,entries.length) : Number(root.dataset.pageSize)||6;
   const status=root.querySelector('#archive-status'),label=root.querySelector('#archive-page-label');
   const previous=root.querySelector('[data-page="previous"]'),next=root.querySelector('[data-page="next"]');
   let page=1;
-  if(filter&&(kind==='news'||kind==='blog')){
-    const years=[...filter.options].map(o=>o.value).filter(v=>/^\d{4}$/.test(v)).sort().reverse();
-    if(years.length)filter.value=years[0];
+  if(filter&&continuous) {
+    filter.value='all';
+    label.parentElement.style.display='none';
   }
   function selected(){return entries.filter(e=>!filter||filter.value==='all'||e.dataset.filter===filter.value);}
   function render(){
@@ -42,7 +43,7 @@
     let hash;try{hash=decodeURIComponent(location.hash.slice(1));}catch{return;}
     const target=entries.find(e=>e.id===hash);
     if(!target){render();return;}
-    if(filter)filter.value=target.dataset.filter;page=Math.floor(selected().indexOf(target)/size)+1;render();
+    if(filter&&!continuous)filter.value=target.dataset.filter;page=Math.floor(selected().indexOf(target)/size)+1;render();
     target.scrollIntoView({block:'center'});
     const dialog=document.getElementById(target.id+'-dialog');
     if(dialog&&!dialog.open){dialog.showModal();document.body.classList.add('archive-dialog-open');}
