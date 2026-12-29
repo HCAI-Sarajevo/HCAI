@@ -17,7 +17,7 @@ for bs in [False,True]:
  for slug,title,desc in re.findall('<h2 id="area-([^"]+)-t">(.*?)</h2><p>(.*?)</p>',s):
   add(plain(title),plain(desc),'research.html#area-'+slug,'area')
  for key,item in re.findall('<li data-year="[^"]+" data-kind="[^"]+" [^>]*?id="([^"]+)"[^>]*>(.*?)</li>',s,re.S):
-  add(plain(item.split('hf-pub-title">')[1].split('<')[0]),plain(item.split('hf-pub-meta">')[1].split('</span>')[0]),'research.html#publications/'+key,'pub')
+  add(plain(item.split('hf-pub-title">')[1].split('</a>')[0]),plain(item.split('hf-pub-meta">')[1].split('</span>')[0]),'research.html#publications/'+key,'pub')
  for path in list(d.glob('project-*.html'))+list((d/'team-members').glob('*.html')):
   p=path.relative_to(d).as_posix();t=source(p);h=re.search('<h1[^>]*>(.*?)</h1>',t,re.S)
   if not h:continue

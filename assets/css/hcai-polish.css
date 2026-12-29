@@ -535,7 +535,7 @@ html body .profile-layout { align-items: start; }
 html body .profile-sidebar {
   padding: 1.6rem; border-radius: var(--hc-radius-lg);
   background: var(--hc-card); border: 1px solid var(--hc-card-line); box-shadow: var(--hc-shadow-md);
-  position: sticky; top: 96px;
+  position: static;
 }
 html body .profile-portrait img { border-radius: 18px; box-shadow: var(--hc-shadow-md); width: 100%; height: auto; }
 html body .profile-social-links { display: flex; flex-wrap: wrap; gap: .5rem; }

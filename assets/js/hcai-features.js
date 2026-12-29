@@ -85,6 +85,8 @@
     };
     q.oninput=render;
     for(const control of [year,type,author,sort])control.onchange=render;
+    const requested=new URLSearchParams(location.search).get('author');
+    if(authors.includes(requested))author.value=requested;
     render();
   }
 
@@ -190,3 +192,14 @@
  status.textContent=count?'':bs?'Nema rezultata.':'No results found.';
  };
 })();
+
+document.querySelectorAll('[data-slides]').forEach(g=>{
+ const slides=g.firstElementChild.children;
+ let i=0;
+ g.querySelectorAll('button').forEach((btn,n)=>btn.onclick=()=>{
+  slides[i].hidden=true;
+  i=(i+(n?1:-1)+slides.length)%slides.length;
+  slides[i].hidden=false;
+  g.querySelector('small').textContent=(i+1)+' / '+slides.length;
+ });
+});

@@ -52,22 +52,50 @@
   const stop=new Set('where how the is of who and does about what can with tell for this me which are there have find show hcai lab sarajevo ko sta sto kako gdje je koja koji koje za sa su da li se mi ima rade radi prikazi o od na u i iz mozes nesto reci laboratorija'.split(' '));
   const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('đ','d');
   const words=s=>(norm(s).match(/[\p{L}\d]+/gu)||[]).filter(w=>!stop.has(w)&&w.length>1);
-  let generation=0;
+
   form.onsubmit=async e=>{
     e.preventDefault();
-    const query=field.value.trim(),id=++generation;
+    const query=field.value.trim();
     if(!query)return;
     output.append(el('p',query,'user-msg'));
     field.value='';field.focus();examples.hidden=true;
     const reply=el('div',null,'bot-msg');
     output.append(reply);
     output.scrollTop=output.scrollHeight;
+    const clean=norm(query).replace(/[^\p{L}\d]+/gu,' ').trim();
+    function direct(text,label,path){
+      const a=el('a',label);a.href=new URL(path,root);
+      reply.append(el('p',text,'ask-answer'),a);
+      output.scrollTop=output.scrollHeight;
+    }
+    const topic=clean.replace(/\b(please|tell me|show me|can you|more|about|what is|what does|do|your|the|us|our|recite|reci mi|nesto|vise|molim te|o|sta je|ko ste|vi|vas|vama|nas|nama|ovoj|ovom|who are you)\b/g,' ').replace(/\s+/g,' ').trim();
+    if(/^(where|location|address|gdje|lokacija|adresa)\b/.test(clean)&&!/(email|e mail|kontakt)/.test(clean))
+      return direct(tr('HCAI Sarajevo is based in the Department of Computing and Informatics, Faculty of Electrical Engineering, University of Sarajevo, Bosnia and Herzegovina.','HCAI Sarajevo djeluje na Odsjeku za računarstvo i informatiku Elektrotehničkog fakulteta Univerziteta u Sarajevu, Bosna i Hercegovina.'),tr('About the laboratory','O laboratoriji'),'about.html');
+    if(/^(hi|hello|hey|help|zdravo|pozdrav|pomoc|cao)$/.test(clean))
+      return direct(tr('Hi! Ask me about the team, projects, research areas or publications. Try “Who leads the lab?”','Zdravo! Pitaj me o timu, projektima, istraživačkim oblastima ili publikacijama. Probaj „Ko vodi laboratoriju?“'),tr('About the laboratory','O laboratoriji'),'about.html');
+    if((!topic&&/\b(about|nama|vama|vas|ko ste|who are you)\b/.test(clean))||/^(?:hcai|sarajevo|lab|laboratory|laboratorij[aieu]?|laboratoriji|laboratorije|laboratoriju|laboratorijom|cime se bavite|sta radite|bavi se|bavi|cime se|introduce yourself|overview|info|information)(?: (?:hcai|sarajevo|lab|laboratory|laboratorija))*$/.test(topic))
+      return direct(tr('HCAI Sarajevo is the Human-Centred AI Laboratory at the University of Sarajevo’s Faculty of Electrical Engineering. We study how AI systems and robots can explain their decisions, adapt to people’s needs and work with them. Senka Krivić leads the lab.','HCAI Sarajevo je laboratorija za umjetnu inteligenciju usmjerenu na čovjeka na Elektrotehničkom fakultetu Univerziteta u Sarajevu. Istražujemo kako AI sistemi i roboti mogu objasniti svoje odluke, prilagoditi se ljudskim potrebama i sarađivati s ljudima. Laboratoriju vodi Senka Krivić.'),tr('About our laboratory','O našoj laboratoriji'),'about.html');
+    const routes=[
+      [/^(team|people|members|tim|clanovi|clanovi tima|who is on the team|ko je u timu)$/, 'people.html',tr('Our team','Naš tim'),tr('Meet the researchers, students and staff of HCAI Sarajevo. Each profile includes a downloadable CV.','Upoznaj istraživače, studente i osoblje HCAI Sarajevo. Na svakom profilu možeš preuzeti CV.')],
+      [/^(news|novosti|vijesti|latest news|najnovije vijesti)$/,'news.html#news',tr('News','Vijesti'),tr('Read about recent projects, conference presentations and research visits.','Pogledaj novosti o projektima, konferencijama i istraživačkim posjetama.')],
+      [/^(publications|papers|publikacije|radovi|research papers)$/,'research.html#publications',tr('Publications','Publikacije'),tr('Browse the lab’s publications by author, year or type and download citations.','Pretraži publikacije po autoru, godini ili vrsti rada i preuzmi citate.')],
+      [/^(projects|projekti)$/,'research.html#projects',tr('Projects','Projekti'),tr('Explore current and past lab projects, including TRUSTFAB.','Pregledaj aktuelne i završene projekte laboratorije, uključujući TRUSTFAB.')],
+      [/^(presentations|slides|prezentacije|predavanja)$/,'research.html#presentations',tr('Presentations','Prezentacije'),tr('Browse talks and download the available slides.','Pregledaj predavanja i preuzmi dostupne prezentacije.')]
+    ];
+    for(const [pattern,path,label,text] of routes)if(pattern.test(topic))return direct(text,label,path);
     let data;
     try{data=await load()}catch{ready=null;reply.textContent=tr('Search index unavailable.','Indeks pretrage nije dostupan.');return}
-    if(id!==generation)return;
+
     const q=norm(query);
     let terms=[...new Set(words(query))];
-    const intent=/leads|head of|vod[iI]|voditelj|rukovodi|direktor/.test(q)?'lead':/email|contact|kontakt|adresa/.test(q)?'contact':/areas|oblasti|podrucja/.test(q)?'areas':'';
+    const people=data.filter(r=>r[3]==='person'&&words(r[0]).some(w=>w.length>=4&&terms.includes(w)));
+    if(people.length===1){
+      const [name,bio,path]=people[0];
+      if(/papers|publications|radov|publikacij/.test(q))return direct(tr('Browse publications by ','Pregledaj publikacije autora ')+name+'.',tr('Publications','Publikacije'),'research.html?author='+encodeURIComponent(name.split(',')[0])+'#publications');
+      if(/kontakt|contact|email|e-mail|cv/.test(q))return direct(name+' · '+tr('Open the profile for contact links and the downloadable CV.','Otvori profil za kontakt i preuzimanje CV-a.'),name,path);
+      if(terms.every(w=>norm(name).includes(w)||['more','profile','profil','biography','biografija','vise'].includes(w)))return direct(bio.split(/(?<=[.!?])\s+(?=[A-ZŠČĆŽĐ])/u).slice(0,2).join(' '),name,path);
+    }
+    const intent=/^(research|istrazivanja|istrazivanje)$/.test(topic)?'areas':/leads|head of|vod[iI]|voditelj|rukovodi|direktor/.test(q)?'lead':/email|contact|kontakt|adresa/.test(q)?'contact':/areas|oblasti|podrucja/.test(q)?'areas':'';
     const pub=/papers|publications|published|publikacij|radov|objav/.test(q);
     const rank=data.map(([title,body,path,kind])=>{
       const h=words(title),b=words(body);
@@ -81,7 +109,7 @@
       if(pub&&kind==='pub'&&hits)score+=18;
       return {title,body,path,kind,score:score+hits*hits};
     }).filter(r=>r.score).sort((a,b)=>b.score-a.score);
-    if(!rank.length){reply.textContent=tr('No matching source. Try a name, a project or a research topic.','Nema odgovarajućeg izvora. Pokušaj s imenom, projektom ili temom.');return}
+    if(!rank.length)return direct(tr('I couldn’t find that on the site. Try a team member’s name or a topic such as robot learning.','To nisam pronašao na stranici. Probaj ime člana tima ili temu kao što je učenje robota.'),tr('Research areas','Istraživačke oblasti'),'research.html#research-areas');
     const first=rank[0];
     const sentences=first.body.split(/(?<=[.!?])\s+/);
     const weight=s=>terms.filter(t=>norm(s).includes(t)).length;

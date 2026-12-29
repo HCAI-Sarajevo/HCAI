@@ -164,3 +164,30 @@ html body .hf-pubs .catalog-tools{grid-template-columns:1fr;padding:12px}
 body:has(.hc-ask) .hc-top{bottom:86px!important}
 body:has(.hc-ask[aria-expanded=true]) .hc-top{visibility:hidden}
 @media(max-width:740px){body:has(.hc-ask) .hc-top{bottom:66px!important}}
+
+.paper-page #lab-lead .person-short{display:block;overflow:visible;-webkit-line-clamp:unset}
+.paper-page .profile-sidebar>.cv-links{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.55rem;margin-block:1rem}
+.cv-links a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.profile-sidebar .affiliation-logos{grid-column:1/-1;flex-wrap:wrap}
+.hf-fig[data-slides] figcaption{text-align:center}
+.hf-fig[data-slides] button:hover,.hf-fig[data-slides] button:focus-visible{background:var(--ink);color:var(--hc-card)}
+
+.paper-page main.lab-overview .page-intro,.paper-page main.lab-overview .page-intro h1{text-align:start!important;margin-inline:0;max-width:none}
+.lab-overview .page-intro h1:after{margin-inline:0!important}
+.paper-page main.lab-overview .about-intro{max-width:none;width:100%;margin:0 0 3rem}
+.paper-page main.lab-overview .about-intro>p{font-size:clamp(17px,1.3vw,21px);line-height:1.7;border-inline-start:4px solid #ffc600;padding-inline-start:1.2em;color:var(--ink);margin:1.5rem 0 2rem}
+.lab-row{display:grid;grid-template-columns:23% minmax(0,1fr);gap:4%;border-top:1px solid var(--line,#889baa44);padding:1.6rem 0}
+.paper-page .lab-row h2{margin:0;font-size:clamp(19px,1.6vw,25px);line-height:1.32;text-align:start}
+.lab-row p:last-child{margin-bottom:0}
+.paper-page .profile-sidebar>.cv-links{display:grid;grid-template-columns:1fr auto;gap:8px;width:100%;margin:18px 0 0}
+html body.paper-page .profile-sidebar .cv-links a{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 9px;border:1px solid #167da8;border-radius:10px;text-decoration:none!important;font-size:13px!important;line-height:1.35;white-space:nowrap;color:#08668c!important}
+html body.paper-page .profile-sidebar .cv-links a:first-child{background:#006994;color:white!important}
+.cv-links a:first-child:before{content:"";width:16px;height:16px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5'/%3E%3C/svg%3E") center/contain no-repeat}
+html[data-theme=dark] body.paper-page .profile-sidebar .cv-links a{color:#9cddff!important;border-color:#70cff9}
+html[data-theme=dark] body.paper-page .profile-sidebar .cv-links a:first-child{background:#81d7fc;color:#082239!important}
+.cv-links a:is(:hover,:focus-visible){outline:3px solid #42b6e855;outline-offset:2px}
+.paper-page .profile-sidebar .profile-social-links{display:flex;flex-wrap:wrap;gap:7px;grid-column:1/-1}
+.paper-page .profile-sidebar .profile-social-icon{width:39px;height:39px;flex:0 0 39px}
+.paper-page .profile-sidebar .affiliation-logos{align-items:center;margin-bottom:0!important}
+.paper-page .profile-sidebar .profile-portrait:has(img[alt="Senka Krivić"]){height:auto;min-height:0;padding:0;aspect-ratio:auto}
+@media(max-width:720px){.lab-row{grid-template-columns:1fr;gap:14px}.paper-page .profile-sidebar .profile-social-links{justify-content:center}}
